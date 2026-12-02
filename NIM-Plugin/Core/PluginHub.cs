@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -25,6 +26,8 @@ namespace NIM_Plugin.Core
             public string Author { get; internal set; }
             public string Description { get; internal set; }
             public string Version { get; internal set; }
+            public string OpenSourceUrl { get; internal set; }
+            public string Tags { get; internal set; }
 
             public string SHA256_Sign = "";
             public Exception LastError { get; internal set; }
@@ -115,10 +118,12 @@ namespace NIM_Plugin.Core
                         PluginNameAttribute NameAttr = T.GetCustomAttribute<PluginNameAttribute>();
                         PluginAuthorAttribute AuthorAttr = T.GetCustomAttribute<PluginAuthorAttribute>();
                         PluginDescriptionAttribute DescriptionAttr = T.GetCustomAttribute<PluginDescriptionAttribute>();
+                        PluginTagsAttribute TagsAttr = T.GetCustomAttribute<PluginTagsAttribute>();
+                        OpenSourceUrlAttribute OpenSourceUrlAttr = T.GetCustomAttribute<OpenSourceUrlAttribute>();
                         PluginVersionAttribute VersionAttr = T.GetCustomAttribute<PluginVersionAttribute>();
                         PluginEnabledAttribute EnabledAttr = T.GetCustomAttribute<PluginEnabledAttribute>();
 
-                        if (NameAttr == null || AuthorAttr == null || DescriptionAttr == null || VersionAttr == null || EnabledAttr == null)
+                        if (NameAttr == null || AuthorAttr == null || DescriptionAttr == null || OpenSourceUrlAttr == null || VersionAttr == null || EnabledAttr == null)
                         {
                             // [Violating plugin] Simply skip any plugins that don't behave as expected.
                             continue;
@@ -141,6 +146,8 @@ namespace NIM_Plugin.Core
                             Name = NameAttr.Name,
                             Author = AuthorAttr.Author,
                             Description = DescriptionAttr.Description,
+                            Tags = string.Join(", ", TagsAttr?.Tags ?? Array.Empty<PluginTag>()),
+                            OpenSourceUrl = OpenSourceUrlAttr.Url,
                             Version = VersionAttr.Version.ToString("F1", CultureInfo.InvariantCulture),
                         };
 
@@ -267,18 +274,20 @@ namespace NIM_Plugin.Core
                 Snapshot = _Plugins.ToList();
             }
 
-            foreach (var Get in Snapshot)
+            foreach (var Item in Snapshot)
             {
-                if (NIMPlugin.Plugins.ContainsKey(Get.SHA256_Sign))
+                if (NIMPlugin.Plugins.ContainsKey(Item.SHA256_Sign))
                 {
-                    string[] Params = new string[7];
-                    Params[0] = Get.FilePath;
-                    Params[1] = Get.Name;
-                    Params[2] = Get.Author;
-                    Params[3] = Get.Description;
-                    Params[4] = Get.Version;
-                    Params[5] = Get.SHA256_Sign;
-                    Params[6] = NIMPlugin.Plugins[Get.SHA256_Sign].ToString();
+                    string[] Params = new string[9];
+                    Params[0] = Item.FilePath;
+                    Params[1] = Item.Name;
+                    Params[2] = Item.Author;
+                    Params[3] = Item.Description;
+                    Params[4] = Item.Tags;
+                    Params[5] = Item.OpenSourceUrl;
+                    Params[6] = Item.Version;
+                    Params[7] = Item.SHA256_Sign;
+                    Params[8] = NIMPlugin.Plugins[Item.SHA256_Sign].ToString();
                     SetPlugins.Add(Params);
                 }
             }

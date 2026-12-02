@@ -18,6 +18,8 @@ namespace YDTest
     [PluginName("YDTest")] //Enter your plugin name here.
     [PluginAuthor("YD525")] //Remember to use a different author name—definitely don’t use the one I’ve written here.
     [PluginDescription("Just to tell users how to build plugins.")] //Write your description here
+    [OpenSourceUrl("https://github.com/YD525/NIM-Plugin/tree/main/YDTest")]// Open-source repository URL.
+    [PluginTags(PluginTag.Utility, PluginTag.Language,PluginTag.ModReader)] //Tags
     [PluginVersion(1.0f)]// Two-part format: Major.Revision
     [PluginEnabled(false)]// Official plugins: set to true to run the plugin automatically after the main program starts. Third-party plugins: keep false.
     public class Class1:I_Plugin

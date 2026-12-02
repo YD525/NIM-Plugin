@@ -57,6 +57,28 @@ namespace NIM_Plugin.Core
         }
     }
 
+    [AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
+    public sealed class PluginTagsAttribute : Attribute
+    {
+        public PluginTag[] Tags { get; }
+
+        public PluginTagsAttribute(params PluginTag[] Tags)
+        {
+            this.Tags = Tags;
+        }
+    }
+
+    [AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
+    public sealed class OpenSourceUrlAttribute : Attribute
+    {
+        public string Url { get; }
+
+        public OpenSourceUrlAttribute(string Url)
+        {
+            this.Url = Url;
+        }
+    }
+
     public interface I_Plugin
     {
         void Init(Engine_Method Method, ref object[] ParamsRef);

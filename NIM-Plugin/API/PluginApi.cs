@@ -6,6 +6,17 @@ using System.Threading;
 
 namespace NIM_Plugin.Core
 {
+    public enum PluginTag
+    {
+        ModReader,
+        Language,
+        Node,
+        Translator,
+        PipelineUnit,
+        UI,
+        Utility
+    }
+
     public class PluginApi
     {
         /// <summary>
