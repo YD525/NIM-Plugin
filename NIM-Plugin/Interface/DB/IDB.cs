@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace NIM_Plugin.ADO
+namespace NIM_Plugin.DB
 {
     /// <summary>
     /// Executes a SQL query and returns the result rows.

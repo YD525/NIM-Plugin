@@ -17,6 +17,8 @@ namespace NIM_Plugin.DLL
         //A blacklist; if any method within a plugin matches an entry in this list, the plugin will not be allowed to load.
         private static readonly HashSet<string> Blacklist = new HashSet<string>(StringComparer.Ordinal)
         {
+            "NIM_Plugin.Core.PluginApi::InvokeMethod(System.String)",
+
             // Additional file open / write / append overloads
             "System.IO.File::Open(System.String,System.IO.FileMode)",
             "System.IO.File::Open(System.String,System.IO.FileMode,System.IO.FileAccess)",

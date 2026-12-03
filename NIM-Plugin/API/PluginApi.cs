@@ -3,6 +3,9 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
 using System.Threading;
+using NIM_Plugin.Language;
+using System.Collections.Generic;
+using System;
 
 namespace NIM_Plugin.Core
 {
@@ -166,5 +169,38 @@ namespace NIM_Plugin.Core
                 VisualTree = BorderFactory
             };
         }
+
+        #region Engine Call
+        public delegate I_Language FindLanguageByNameDelegate(string Name);
+        public static FindLanguageByNameDelegate FindLanguageByNameHandler;
+        #endregion
+
+        public static I_Language FindLanguageByName(string Name)
+        {
+            return FindLanguageByNameHandler?.Invoke(Name);
+        }
+
+        private static readonly Dictionary<string, Func<object[], string>> Methods =
+        new Dictionary<string, Func<object[], string>>();
+
+        public static void RegisterMethod(string Name, Func<object[], string> Method)
+        {
+            if (!string.IsNullOrEmpty(Name) && Method != null)
+                Methods[Name] = Method;
+        }
+
+        #region Engine Call
+
+        /// <summary>
+        /// Reserved for NIM Engine internal use. Plugins must not call this method.
+        /// </summary>
+        public static string InvokeMethod(string Name, object[] Parameters)
+        {
+            if (Methods.TryGetValue(Name, out Func<object[], string> Method))
+                return Method.Invoke(Parameters);
+
+            return null;
+        }
+        #endregion
     }
 }

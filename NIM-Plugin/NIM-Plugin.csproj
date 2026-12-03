@@ -65,7 +65,7 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Interface\ADO\IADO.cs" />
+    <Compile Include="Interface\DB\IDB.cs" />
     <Compile Include="API\PluginApi.cs" />
     <Compile Include="Core\PluginHub.cs" />
     <Compile Include="Core\SHA256Validator.cs" />
@@ -73,6 +73,7 @@
     <Compile Include="Core\IPlugin.cs" />
     <Compile Include="DLL\FileSafetyScanner.cs" />
     <Compile Include="Interface\Data\IModReader.cs" />
+    <Compile Include="Interface\DB\Tables\VariantMap.cs" />
     <Compile Include="Interface\Engine\IPipelineUnit.cs" />
     <Compile Include="Language\ILanguage.cs" />
     <Compile Include="NIM_Plugin.cs" />

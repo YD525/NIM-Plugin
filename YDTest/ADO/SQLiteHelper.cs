@@ -1,4 +1,4 @@
-﻿using NIM_Plugin.ADO;
+﻿using NIM_Plugin.DB;
 using NIM_Plugin.Core;
 
 namespace YDTest.ADO
