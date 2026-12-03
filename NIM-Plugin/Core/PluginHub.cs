@@ -11,7 +11,7 @@ namespace NIM_Plugin.Core
     public class PluginHub
     {
         /// <summary>
-        /// The whitelist only records the signatures of official mods.
+        /// The whitelist only records signatures of NIM mods created by the same author or team.
         /// </summary>
         public static readonly IReadOnlyList<string> Verified_SHA256_List = new List<string>() { "4f365aead8e0cf229990e66ef37d67e762ef288c36b2dd2b4c98c13227e2dc96", "d3ad7fb01590d7b73c74a6be6e13f1f71f4d4930c1ba1ed2c442b6d731bf8e5c" }.AsReadOnly();
 
