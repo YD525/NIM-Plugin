@@ -5,8 +5,6 @@ using Newtonsoft.Json.Linq;
 
 namespace NIM_Plugin.Json
 {
-
-
     /// <summary>
     /// Parses untrusted JSON with a maximum nesting depth.
     /// </summary>
