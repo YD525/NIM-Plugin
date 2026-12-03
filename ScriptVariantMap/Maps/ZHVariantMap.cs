@@ -124,89 +124,88 @@ namespace ScriptVariantMap.Maps
                 );
 
                 CurrentMap.Init(TraditionalChinese, SimplifiedChinese);
+
+                PluginApi.RegisterMethod("IsTraditionalChinese", new Func<object[], string>((Parameters) =>
+                {
+                    if (Parameters != null)
+                    {
+                        if (Parameters.Length == 1)
+                        {
+                            try
+                            {
+                                return IsTraditionalChinese((string)Parameters[0]).ToString();
+                            }
+                            catch { }
+                        }
+                    }
+
+                    return false.ToString();
+                }));
+                PluginApi.RegisterMethod("SimplifiedToTraditionalByReq", new Func<object[], string>((Parameters) =>
+                {
+                    if (Parameters != null)
+                    {
+                        if (Parameters.Length == 2)
+                        {
+                            try
+                            {
+                                return SimplifiedToTraditionalByReq((string)Parameters[0], (WebProxy)Parameters[1]);
+                            }
+                            catch { }
+                        }
+                    }
+
+                    return null;
+                }));
+                PluginApi.RegisterMethod("TraditionalToSimplifiedByDB", new Func<object[], string>((Parameters) =>
+                {
+                    if (Parameters != null)
+                    {
+                        if (Parameters.Length == 1)
+                        {
+                            try
+                            {
+                                return TraditionalToSimplifiedByDB((string)Parameters[0]);
+                            }
+                            catch { }
+                        }
+                    }
+
+                    return null;
+                }));
+                PluginApi.RegisterMethod("SimplifiedToTraditionalByDB", new Func<object[], string>((Parameters) =>
+                {
+                    if (Parameters != null)
+                    {
+                        if (Parameters.Length == 1)
+                        {
+                            try
+                            {
+                                return SimplifiedToTraditionalByDB((string)Parameters[0]);
+                            }
+                            catch { }
+                        }
+                    }
+
+                    return null;
+                }));
+                PluginApi.RegisterMethod("ZHVariantMapAdd", new Func<object[], string>((Parameters) =>
+                {
+                    if (Parameters != null)
+                    {
+                        if (Parameters.Length == 2)
+                        {
+                            try
+                            {
+                                return ZHVariantMapAdd((string)Parameters[0], (string)Parameters[1]).ToString();
+                            }
+                            catch { }
+                        }
+                    }
+
+                    return false.ToString();
+                }));
             }
-
-            PluginApi.RegisterMethod("IsTraditionalChinese", new Func<object[], string>((Parameters) =>
-            {
-                if (Parameters != null)
-                {
-                    if (Parameters.Length == 1)
-                    {
-                        try 
-                        { 
-                            return IsTraditionalChinese((string)Parameters[0]).ToString();
-                        }
-                        catch { }
-                    }
-                }
-
-                return false.ToString();
-            }));
-            PluginApi.RegisterMethod("SimplifiedToTraditionalByReq", new Func<object[], string>((Parameters) =>
-            {
-                if (Parameters != null)
-                {
-                    if (Parameters.Length == 2)
-                    {
-                        try
-                        {
-                            return SimplifiedToTraditionalByReq((string)Parameters[0],(WebProxy)Parameters[1]);
-                        }
-                        catch { }
-                    }
-                }
-
-                return null;
-            }));
-            PluginApi.RegisterMethod("TraditionalToSimplifiedByDB", new Func<object[], string>((Parameters) =>
-            {
-                if (Parameters != null)
-                {
-                    if (Parameters.Length == 1)
-                    {
-                        try
-                        {
-                            return TraditionalToSimplifiedByDB((string)Parameters[0]);
-                        }
-                        catch { }
-                    }
-                }
-
-                return null;
-            }));
-            PluginApi.RegisterMethod("SimplifiedToTraditionalByDB", new Func<object[], string>((Parameters) =>
-            {
-                if (Parameters != null)
-                {
-                    if (Parameters.Length == 1)
-                    {
-                        try
-                        {
-                            return SimplifiedToTraditionalByDB((string)Parameters[0]);
-                        }
-                        catch { }
-                    }
-                }
-
-                return null;
-            }));
-            PluginApi.RegisterMethod("ZHVariantMapAdd", new Func<object[], string>((Parameters) =>
-            {
-                if (Parameters != null)
-                {
-                    if (Parameters.Length == 2)
-                    {
-                        try
-                        {
-                            return ZHVariantMapAdd((string)Parameters[0], (string)Parameters[1]).ToString();
-                        }
-                        catch { }
-                    }
-                }
-
-                return false.ToString();
-            }));
-
         }
 
         private static bool ZHVariantMapAdd(string VariantA,string VariantB)
