@@ -72,7 +72,7 @@ namespace NIM_Plugin.Data
         {
             if (UniqueKeys.Contains(Key))
             {
-                throw new Exception("A primary key must be unique.");
+                throw new Exception("The primary key must be unique.");
             }
 
             UniqueKeys.Add(Key);
