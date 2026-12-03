@@ -46,22 +46,74 @@ namespace NIM_Plugin.Interface.DB.Tables
                 _ExecuteNonQuery(SQLOrder);
             }
         }
+
+        public bool SkipAny = false;
         public bool GetVariantA(string VariantA)
         {
-            string SQLOrder =
-                "SELECT 1 FROM [" + TableName +
-                "] WHERE [VariantA] = '" + VariantA + "' LIMIT 1;";
+            if (string.IsNullOrEmpty(VariantA))
+                return false;
 
-            return _ExecuteScalar(SQLOrder) != null;
+            if (SkipAny) return false;
+
+            string SQLOrder =
+                "SELECT COUNT(*) FROM [" + TableName +
+                "] WHERE [VariantA] IS NOT NULL AND [VariantA] != '';";
+
+            if (Convert.ToInt32(_ExecuteScalar(SQLOrder)) == 0)
+            {
+                SkipAny = true;
+                return false;
+            }  
+
+            foreach (var GetChar in VariantA)
+            {
+                if (char.IsPunctuation(GetChar))
+                    continue;
+
+                SQLOrder =
+                    "SELECT 1 FROM [" + TableName +
+                    "] WHERE [VariantA] = '" + GetChar + "' LIMIT 1;";
+
+                if (_ExecuteScalar(SQLOrder) != null)
+                    return true;
+            }
+
+            return false;
         }
+
         public bool GetVariantB(string VariantB)
         {
-            string SQLOrder =
-                "SELECT 1 FROM [" + TableName +
-                "] WHERE [VariantB] = '" + VariantB + "' LIMIT 1;";
+            if (string.IsNullOrEmpty(VariantB))
+                return false;
 
-            return _ExecuteScalar(SQLOrder) != null;
+            if (SkipAny) return false;
+
+            string SQLOrder =
+                "SELECT COUNT(*) FROM [" + TableName +
+                "] WHERE [VariantB] IS NOT NULL AND [VariantB] != '';";
+
+            if (Convert.ToInt32(_ExecuteScalar(SQLOrder)) == 0)
+            {
+                SkipAny = true;
+                return false;
+            }
+
+            foreach (var GetChar in VariantB)
+            {
+                if (char.IsPunctuation(GetChar))
+                    continue;
+
+                SQLOrder =
+                    "SELECT 1 FROM [" + TableName +
+                    "] WHERE [VariantB] = '" + GetChar + "' LIMIT 1;";
+
+                if (_ExecuteScalar(SQLOrder) != null)
+                    return true;
+            }
+
+            return false;
         }
+
         public bool Add(string VariantA, string VariantB)
         {
             if (string.IsNullOrEmpty(VariantA) || string.IsNullOrEmpty(VariantB))
