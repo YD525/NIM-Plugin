@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using NIM_Plugin.DLL;
 
 namespace NIM_Plugin.Core
@@ -35,6 +36,9 @@ namespace NIM_Plugin.Core
         private readonly List<PluginEntry> _Plugins = new List<PluginEntry>();
         private object _Lock = new object();
 
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern bool DeleteFile(string FileName);
+
         public void Init()
         {
             ScanPlugins();
@@ -65,7 +69,13 @@ namespace NIM_Plugin.Core
             }
 
             foreach (string Dll in DllFiles)
-            {
+            {          
+                if (File.Exists(Dll))
+                {
+                    // Remove the Mark of the Web (MOTW) security marker.
+                    DeleteFile(Dll + ":Zone.Identifier");
+                }
+
                 string Sign;
                 try
                 {
