@@ -40,10 +40,8 @@ namespace YDTest
 
         //I_ModReader If you want NIM to support reading and writing a specific file type, implement this interface and pass the instance to the engine. Implementing a constructor and IDisposable is optional, so customize it as you see fit.
 
-
-
         //Please do not try to read or write the disk, enumerate directories, enumerate processes, or read the registry. The engine intercepts these calls, and your plugin will fail to load. If you need to persist data, we recommend saving your configuration to the database through SQLiteHelper. Always create a new table of your own, otherwise the engine may replace your table.
-        //As you can see in the implementation in JsonReader.cs, the interface requires you to take and return a byte[], so you can process the file contents entirely in memory. This may increase memory usage, but I think it is better than having plugins scatter files or logs all over the disk. File writing is scheduled centrally by the core engine, so you don’t need to handle it yourself.
+        //As you can see in the implementation of JsonReader.cs, the framework provides plugins with Mod_File instances rather than raw byte[] data. Each Mod_File provides methods such as Read(), GetFileUniqueKey(), and Save(), allowing plugins to access and process file contents through the framework. All file reading and saving must be performed through the provided Mod_File instances. Plugins must not implement their own file I/O operations.
         //Additionally, please keep `[PluginEnabled(false)]` set to `false`; do not change it to `true`.
 
         //For details on which specific methods are intercepted, please refer to: https://github.com/YD525/NIM-Plugin/blob/main/NIM-Plugin/DLL/FileSafetyScanner.cs
