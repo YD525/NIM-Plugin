@@ -24,6 +24,13 @@ namespace NIM_LegacyNodePack.Nodes
 
         public int TimeoutMs { get; set; } = 30000;
 
+        /// <summary>
+        /// When true, sends format=html so tags in the source text are preserved and only the
+        /// text between them is translated. When false, format=text is used.
+        /// Note: in html mode the service may return HTML entities (e.g. &amp;#39;) in the result.
+        /// </summary>
+        public bool Html { get; set; } = true;
+
         public string Call(string ApiKey, string SourceText, string FromLang, string ToLang, out string ResponseStr, string[] Proxy = null)
         {
             ResponseStr = string.Empty;
@@ -42,7 +49,7 @@ namespace NIM_LegacyNodePack.Nodes
             Request.Q = SourceText;
             Request.Target = (ToLang ?? string.Empty).Trim();
             Request.Source = from.Length > 0 ? from : null;
-            Request.Format = "text";
+            Request.Format = Html ? "html" : "text";
 
             string Json = JsonConvert.SerializeObject(Request, Formatting.None);
             string Url = Endpoint + "?key=" + Uri.EscapeDataString(ApiKey.Trim());

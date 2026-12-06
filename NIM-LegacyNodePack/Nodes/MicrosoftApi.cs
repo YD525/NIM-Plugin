@@ -29,6 +29,13 @@ namespace NIM_LegacyNodePack.Nodes
 
         public int TimeoutMs { get; set; } = 30000;
 
+        /// <summary>
+        /// When true, sends textType=html so tags in the source text are preserved and only the
+        /// text between them is translated. When false, textType=plain (service default) is used.
+        /// Note: in html mode a literal '&lt;' or '&amp;' in plain text may be treated as markup.
+        /// </summary>
+        public bool Html { get; set; } = true;
+
         /// <summary>The entire request text can't exceed 50,000 characters including spaces.</summary>
         private const int MaxChars = 50000;
 
@@ -99,6 +106,7 @@ namespace NIM_LegacyNodePack.Nodes
             Query.Append("&to=").Append(Uri.EscapeDataString(to));
             if (from.Length > 0)
                 Query.Append("&from=").Append(Uri.EscapeDataString(from));
+            Query.Append("&textType=").Append(Html ? "html" : "plain");
 
             string Json = JsonConvert.SerializeObject(
                 new List<MicrosoftRequestItem> { new MicrosoftRequestItem { Text = SourceText } },

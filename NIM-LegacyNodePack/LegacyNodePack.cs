@@ -11,7 +11,7 @@ namespace NIM_LegacyNodePack
     [PluginDescription("A node extension pack that provides integration with traditional machine translation services, offering users additional translation options beyond AI-based translation.")]
     [OpenSourceUrl("https://github.com/YD525/NIM-Plugin/tree/main/NIM-LegacyNodePack")]
     [PluginTags(PluginTag.Node)]
-    [PluginVersion(1.0f)]
+    [PluginVersion(1.1f)]
     [PluginEnabled(false)]
     public class LegacyNodePack : I_Plugin
     {
