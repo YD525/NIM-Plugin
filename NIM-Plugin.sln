@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YDTest", "YDTest\YDTest.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScriptVariantMap", "ScriptVariantMap\ScriptVariantMap.csproj", "{2592FBA8-140E-42C1-9870-176E9BEA888A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NIM-LegacyNodePack", "NIM-LegacyNodePack\NIM-LegacyNodePack.csproj", "{2BAC2BA4-08B3-447D-9B7E-C1A01B65CAB4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +53,14 @@ Global
 		{2592FBA8-140E-42C1-9870-176E9BEA888A}.Release|Any CPU.Build.0 = Release|Any CPU
 		{2592FBA8-140E-42C1-9870-176E9BEA888A}.Release|x64.ActiveCfg = Release|x64
 		{2592FBA8-140E-42C1-9870-176E9BEA888A}.Release|x64.Build.0 = Release|x64
+		{2BAC2BA4-08B3-447D-9B7E-C1A01B65CAB4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2BAC2BA4-08B3-447D-9B7E-C1A01B65CAB4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2BAC2BA4-08B3-447D-9B7E-C1A01B65CAB4}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2BAC2BA4-08B3-447D-9B7E-C1A01B65CAB4}.Debug|x64.Build.0 = Debug|Any CPU
+		{2BAC2BA4-08B3-447D-9B7E-C1A01B65CAB4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2BAC2BA4-08B3-447D-9B7E-C1A01B65CAB4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2BAC2BA4-08B3-447D-9B7E-C1A01B65CAB4}.Release|x64.ActiveCfg = Release|Any CPU
+		{2BAC2BA4-08B3-447D-9B7E-C1A01B65CAB4}.Release|x64.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

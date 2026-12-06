@@ -1,4 +1,15 @@
-﻿namespace NIM_Plugin.Node
+﻿
+// ============================================================================
+// Node contract (applies to every interface in this file)
+//
+// Every node implementation must be creatable with `new`, and each instance
+// must keep its own separate state in memory.
+// Do NOT use static fields, properties or methods (locks, throttle timers,
+// caches, Random, HttpClient, etc.): the host may create several instances,
+// and static state would be shared between them.
+// ============================================================================
+
+namespace NIM_Plugin.Node
 {
     public interface I_AI_Node
     {
