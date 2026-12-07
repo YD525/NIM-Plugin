@@ -136,16 +136,18 @@ namespace NIM_LegacyNodePack.Nodes
             }
         }
 
+        private bool TemporarilyDisabled = false;
         private const int MaxSameContentRetryCount = 2;
         private (int Key, int Count) StrCount = (0, 0);
         public string Call(string ApiKey, string SourceText, string FromLang, string ToLang, out string ResponseStr, string[] Proxy = null)
         {
             var GetHash = SourceText.GetHashCode();
 
-            if (StrCount.Key.Equals(GetHash))
+            if (StrCount.Key.Equals(GetHash) || TemporarilyDisabled)
             {
                 if (StrCount.Count >= MaxSameContentRetryCount)
                 {
+                    TemporarilyDisabled = true;
                     ResponseStr = string.Empty;
                     return string.Empty;
                 }
