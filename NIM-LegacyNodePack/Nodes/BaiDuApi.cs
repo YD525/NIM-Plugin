@@ -19,7 +19,7 @@ namespace NIM_LegacyNodePack.Nodes
     public class BaiDuApi : I_Node
     {
         public int Type { get; set; } = 3;
-        public string Name { get; set; } = "Baidu";
+        public string Name { get; set; } = "Baidu (General 1.0)";
         public bool IsSystemNode { get; set; } = false;
 
         private const string Url = "https://fanyi-api.baidu.com/api/trans/vip/translate";
@@ -136,8 +136,21 @@ namespace NIM_LegacyNodePack.Nodes
             }
         }
 
+        private const int MaxSameContentRetryCount = 5;
+        private (int Key, int Count) StrCount = (0, 0);
         public string Call(string ApiKey, string SourceText, string FromLang, string ToLang, out string ResponseStr, string[] Proxy = null)
         {
+            var GetHash = SourceText.GetHashCode();
+
+            if (StrCount.Key.Equals(GetHash))
+            {
+                if (StrCount.Count >= MaxSameContentRetryCount)
+                {
+                    ResponseStr = string.Empty;
+                    return string.Empty;
+                }
+            }
+
             ResponseStr = string.Empty;
 
             if (string.IsNullOrEmpty(SourceText))
@@ -191,6 +204,16 @@ namespace NIM_LegacyNodePack.Nodes
                         string raw = resp.Content.ReadAsStringAsync().GetAwaiter().GetResult();
 
                         ResponseStr = ParseResult(raw);
+
+                        if (StrCount.Key.Equals(GetHash))
+                        {
+                            StrCount.Count++;
+                        }
+                        else
+                        {
+                            StrCount.Key = GetHash;
+                            StrCount.Count = 0;
+                        }
                         return raw;
                     }
                 }

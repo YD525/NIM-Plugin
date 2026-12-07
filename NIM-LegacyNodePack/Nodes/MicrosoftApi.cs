@@ -18,7 +18,7 @@ namespace NIM_LegacyNodePack.Nodes
     public class MicrosoftApi : I_Node
     {
         public int Type { get; set; } = 3;
-        public string Name { get; set; } = "Microsoft";
+        public string Name { get; set; } = "Microsoft (Azure 3.0)";
         public bool IsSystemNode { get; set; } = false;
 
         /// <summary>

@@ -17,7 +17,7 @@ namespace NIM_LegacyNodePack.Nodes
     public class GoogleApi : I_Node
     {
         public int Type { get; set; } = 3;
-        public string Name { get; set; } = "Google Translate";
+        public string Name { get; set; } = "Google (Basic 2.0)";
         public bool IsSystemNode { get; set; } = false;
 
         public string Endpoint { get; set; } = "https://translation.googleapis.com/language/translate/v2";
