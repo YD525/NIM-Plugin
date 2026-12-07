@@ -136,7 +136,7 @@ namespace NIM_LegacyNodePack.Nodes
             }
         }
 
-        private const int MaxSameContentRetryCount = 5;
+        private const int MaxSameContentRetryCount = 2;
         private (int Key, int Count) StrCount = (0, 0);
         public string Call(string ApiKey, string SourceText, string FromLang, string ToLang, out string ResponseStr, string[] Proxy = null)
         {
