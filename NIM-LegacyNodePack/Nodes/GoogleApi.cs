@@ -31,8 +31,22 @@ namespace NIM_LegacyNodePack.Nodes
         /// </summary>
         public bool Html { get; set; } = true;
 
+        private const int MaxSameContentRetryCount = 5;
+        private (int Key, int Count) StrCount = (0, 0);
+
         public string Call(string ApiKey, string SourceText, string FromLang, string ToLang, out string ResponseStr, string[] Proxy = null)
         {
+            var GetHash = SourceText.GetHashCode();
+
+            if (StrCount.Key.Equals(GetHash))
+            {
+                if (StrCount.Count >= MaxSameContentRetryCount)
+                {
+                    ResponseStr = string.Empty;
+                    return string.Empty;
+                }
+            }
+
             ResponseStr = string.Empty;
 
             if (string.IsNullOrEmpty(SourceText))
@@ -77,6 +91,17 @@ namespace NIM_LegacyNodePack.Nodes
                     string Raw = Resp.Content.ReadAsStringAsync().GetAwaiter().GetResult();
 
                     ResponseStr = ParseResult(Raw);
+
+                    if (StrCount.Key.Equals(GetHash))
+                    {
+                        StrCount.Count++;
+                    }
+                    else
+                    {
+                        StrCount.Key = GetHash;
+                        StrCount.Count = 0;
+                    }
+
                     return Raw;
                 }
             }

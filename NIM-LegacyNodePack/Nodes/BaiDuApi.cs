@@ -214,6 +214,7 @@ namespace NIM_LegacyNodePack.Nodes
                             StrCount.Key = GetHash;
                             StrCount.Count = 0;
                         }
+
                         return raw;
                     }
                 }
