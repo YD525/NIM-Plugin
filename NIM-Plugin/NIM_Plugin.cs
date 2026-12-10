@@ -4,11 +4,13 @@ namespace NIM_Plugin
 {
     public enum Engine_Method
     {
+        LoadPlugins,
         LoadNodes,
         InitDatabase,
         LoadReaders,
         LoadLanguages,
-        LoadTextAutoComplete
+        LoadTextAutoComplete,
+        LoadEngineData
     }
     public class NIMPlugin
     {
