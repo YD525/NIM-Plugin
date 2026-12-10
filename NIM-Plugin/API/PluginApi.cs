@@ -210,16 +210,9 @@ namespace NIM_Plugin.Core
         public static FindDefaultLinkDelegate FindDefaultLinkHandler;
         #endregion
 
-        public static I_LinkProvider<T, I_P_String> RequestDefaultLink<T>()
-        { 
-            return (I_LinkProvider<T, I_P_String>)FindDefaultLinkHandler?.Invoke();
-        }
-
         public static I_LinkProvider<string, I_P_String> RequestDefaultLink()
         {
             return (I_LinkProvider<string, I_P_String>)FindDefaultLinkHandler?.Invoke();
         }
-
-
     }
 }
