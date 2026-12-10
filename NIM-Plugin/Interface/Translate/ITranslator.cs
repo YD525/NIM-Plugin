@@ -20,9 +20,19 @@ namespace NIM_Plugin.Translate
         string Name { get; }
         void Set(string Name);
     }
-    public interface I_Translator
+    
+    public interface I_TranslatorProvider
     {
+        string ID { get; }
+
+        string GetFrom();
+        bool SetFrom(string LanguageName);
+
+        string GetTo();
+        bool SetTo(string LanguageName);
+
         I_LinkProvider<string, I_P_String> GetLink();
-       
+
+        string CustomAIParam { get; set; }
     }
 }
