@@ -76,6 +76,7 @@
     <Compile Include="Interface\DB\Tables\VariantMap.cs" />
     <Compile Include="Interface\Engine\IPipelineUnit.cs" />
     <Compile Include="Language\ILanguage.cs" />
+    <Compile Include="Link\IDataLink.cs" />
     <Compile Include="NIM_Plugin.cs" />
     <Compile Include="Interface\Node\INode.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
