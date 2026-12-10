@@ -10,7 +10,8 @@ namespace NIM_Plugin
         LoadReaders,
         LoadLanguages,
         LoadTextAutoComplete,
-        LoadEngineData
+        LoadEngineData,
+        LoadTranslators
     }
     public class NIMPlugin
     {

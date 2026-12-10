@@ -6,10 +6,7 @@ using System.Threading;
 using NIM_Plugin.Language;
 using System.Collections.Generic;
 using System;
-using Newtonsoft.Json.Linq;
 using NIM_Plugin.Link;
-using System.Windows.Input;
-using System.Xml.Linq;
 using NIM_Plugin.Translate;
 
 namespace NIM_Plugin.Core
