@@ -6,6 +6,11 @@ using System.Threading;
 using NIM_Plugin.Language;
 using System.Collections.Generic;
 using System;
+using Newtonsoft.Json.Linq;
+using NIM_Plugin.Link;
+using System.Windows.Input;
+using System.Xml.Linq;
+using NIM_Plugin.Translate;
 
 namespace NIM_Plugin.Core
 {
@@ -202,5 +207,22 @@ namespace NIM_Plugin.Core
             return null;
         }
         #endregion
+
+        #region Engine Call
+        public delegate object FindDefaultLinkDelegate();
+        public static FindDefaultLinkDelegate FindDefaultLinkHandler;
+        #endregion
+
+        public static I_LinkProvider<T, I_P_String> RequestDefaultLink<T>()
+        { 
+            return (I_LinkProvider<T, I_P_String>)FindDefaultLinkHandler?.Invoke();
+        }
+
+        public static I_LinkProvider<string, I_P_String> RequestDefaultLink()
+        {
+            return (I_LinkProvider<string, I_P_String>)FindDefaultLinkHandler?.Invoke();
+        }
+
+
     }
 }
