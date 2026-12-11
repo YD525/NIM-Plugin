@@ -7,7 +7,7 @@ using System.Collections.Generic;
 
 namespace NIM_Plugin.Translate
 {
-    public delegate List<string> GetLinkEvent(List<string> Keys, string CurrentKey);
+    public delegate List<string> ResolveModLinksEvent(List<string> Keys, string CurrentKey);
 
     /// <summary>
     /// Provides access to an engine request without requiring a specific request type.
@@ -133,9 +133,9 @@ namespace NIM_Plugin.Translate
 
         I_LinkProvider<string, I_P_String> GetLink();
 
-        void Init(string UniqueID, List<I_BaseUnit> BaseUnits, int Addition);
+        void Init(string UniqueID, List<I_BaseUnit> BaseUnits, int TranslatedCount);
 
-        Task PrepareAsync(int Addition, GetLinkEvent GetLinkCall);
+        Task PrepareAsync(ResolveModLinksEvent GetLinkCall);
 
         string CustomAIParam { get; set; }
 
