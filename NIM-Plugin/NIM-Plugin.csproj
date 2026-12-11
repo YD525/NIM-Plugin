@@ -76,7 +76,6 @@
     <Compile Include="Interface\Data\IModReader.cs" />
     <Compile Include="Interface\DB\Tables\VariantMap.cs" />
     <Compile Include="Interface\Engine\IPipelineUnit.cs" />
-    <Compile Include="Interface\Engine\Unit\IUnitGroup.cs" />
     <Compile Include="Interface\Events\IEngineEvents.cs.cs" />
     <Compile Include="Interface\Language\ILanguage.cs" />
     <Compile Include="Interface\Engine\Link\IDataLink.cs" />
