@@ -8,6 +8,37 @@ using System.Collections.Generic;
 namespace NIM_Plugin.Translate
 {
     /// <summary>
+    /// Provides access to an engine request without requiring a specific request type.
+    /// </summary>
+    public class EngineRequestProvider
+    {
+        /// <summary>
+        /// Gets or sets the underlying engine request instance.
+        /// </summary>
+        public object Request { get; set; }
+
+        /// <summary>
+        /// Initializes the provider with an engine request instance.
+        /// </summary>
+        /// <param name="Request">The request instance to provide.</param>
+        public EngineRequestProvider(object Request)
+        {
+            this.Request = Request;
+        }
+
+        /// <summary>
+        /// Gets the request as the specified type.
+        /// </summary>
+        /// <typeparam name="T">The expected request type.</typeparam>
+        /// <returns>The request instance if it matches the specified type; otherwise, null.</returns>
+        public T GetRequest<T>() where T : class
+        {
+            return Request as T;
+        }
+    }
+
+
+    /// <summary>
     /// Provides unified access to an engine UnitGroup or a custom collection of translation units.
     /// </summary>
     public class UnitGroupProvider
@@ -97,8 +128,8 @@ namespace NIM_Plugin.Translate
 
         string CustomAIParam { get; set; }
 
-        Task<UnitGroupProvider> TranslateSingleAsync(object parameters, CancellationToken cancellationToken);
+        Task<UnitGroupProvider> TranslateSingleAsync(EngineRequestProvider parameters, CancellationToken cancellationToken);
 
-        Task<UnitGroupProvider> TranslateBatchAsync(object parameters, CancellationToken cancellationToken);
+        Task<UnitGroupProvider> TranslateBatchAsync(EngineRequestProvider parameters, CancellationToken cancellationToken);
     }
 }
