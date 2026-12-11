@@ -7,6 +7,8 @@ using System.Collections.Generic;
 
 namespace NIM_Plugin.Translate
 {
+    public delegate List<string> GetLinkEvent(List<I_BaseUnit> TempUnits, object Unit);
+
     /// <summary>
     /// Provides access to an engine request without requiring a specific request type.
     /// </summary>
@@ -118,6 +120,11 @@ namespace NIM_Plugin.Translate
     {
         string ID { get; }
 
+        string Name { get; }
+        string Description { get; }
+        float Version { get; }
+        string Author { get; }
+
         string GetFrom();
         bool SetFrom(string LanguageName);
 
@@ -125,6 +132,10 @@ namespace NIM_Plugin.Translate
         bool SetTo(string LanguageName);
 
         I_LinkProvider<string, I_P_String> GetLink();
+
+        void Init(string UniqueID, List<I_BaseUnit> BaseUnits, int Addition);
+
+        Task PrepareAsync(int Addition, GetLinkEvent GetLinkCall);
 
         string CustomAIParam { get; set; }
 
