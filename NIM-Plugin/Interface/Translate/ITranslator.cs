@@ -9,6 +9,14 @@ namespace NIM_Plugin.Translate
 {
     public delegate List<string> ResolveModLinksEvent(List<string> Keys, string CurrentKey);
 
+    public enum TranslationControlCode
+    { 
+        Start = 0,
+        Pause,
+        Resume,
+        Cancel,
+    }
+
     /// <summary>
     /// Provides access to an engine request without requiring a specific request type.
     /// </summary>
@@ -140,6 +148,8 @@ namespace NIM_Plugin.Translate
         string CustomAIParam { get; set; }
 
         Task<UnitGroupProvider> TranslateAsync(EngineRequestProvider parameters, CancellationToken cancellationToken);
+
+        bool ControlBatchTranslation(TranslationControlCode ControlCode);
 
         void ClearLink();
         void UnifiedSymbols();
