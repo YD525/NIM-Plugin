@@ -150,7 +150,7 @@ namespace NIM_Plugin.Translate
         Task<UnitGroupProvider> TranslateAsync(EngineRequestProvider parameters, CancellationToken cancellationToken);
 
         bool Batch_CheckControl(P_ControlCode ControlCode);
-        bool Batch_ControlTranslation(P_ControlCode ControlCode);
+        bool Batch_Control(P_ControlCode ControlCode);
         I_BaseUnit Batch_DequeueTranslated(out bool IsEnd);
 
         void ClearLink();
