@@ -131,5 +131,9 @@ namespace NIM_Plugin.Translate
         Task<UnitGroupProvider> TranslateSingleAsync(EngineRequestProvider parameters, CancellationToken cancellationToken);
 
         Task<UnitGroupProvider> TranslateBatchAsync(EngineRequestProvider parameters, CancellationToken cancellationToken);
+
+        void ClearLink();
+        void UnifiedSymbols();
+        void Close();
     }
 }
