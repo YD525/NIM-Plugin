@@ -1,8 +1,70 @@
 ﻿using System;
+using System.Threading.Tasks;
+using System.Threading;
 using NIM_Plugin.Link;
+using NIM_Plugin.Engine.Unit;
+using System.Collections.Generic;
 
 namespace NIM_Plugin.Translate
 {
+    /// <summary>
+    /// Provides unified access to an engine UnitGroup or a custom collection of translation units.
+    /// </summary>
+    public class UnitGroupProvider
+    {
+        private object _UnitGroup = null;
+        private List<I_BaseUnit> _Units = new List<I_BaseUnit>();
+
+        /// <summary>
+        /// Initializes the provider with an engine's built-in UnitGroup instance.
+        /// </summary>
+        /// <param name="UnitGroup">The underlying UnitGroup instance.</param>
+        public UnitGroupProvider(object UnitGroup)
+        {
+            this._UnitGroup = UnitGroup;
+        }
+
+        /// <summary>
+        /// Initializes the provider with a custom collection of translation units.
+        /// </summary>
+        /// <param name="Units">The translation units provided by a custom Translator.</param>
+        public UnitGroupProvider(List<I_BaseUnit> Units)
+        {
+            this._Units = Units;
+        }
+
+        /// <summary>
+        /// Gets the underlying engine UnitGroup instance, if available.
+        /// </summary>
+        /// <returns>The built-in UnitGroup instance, or null if not provided.</returns>
+        public object GetUnitGroup()
+        {
+            return _UnitGroup;
+        }
+
+        /// <summary>
+        /// Gets the collection of translation units.
+        /// </summary>
+        /// <returns>The available translation units.</returns>
+        public List<I_BaseUnit> GetUnits()
+        {
+            return _Units;
+        }
+
+        /// <summary>
+        /// Gets the first translation unit.
+        /// </summary>
+        /// <returns>The first unit, or null if the collection is empty.</returns>
+        public I_BaseUnit GetFirst()
+        {
+            if (_Units.Count > 0)
+            {
+                return _Units[0];
+            }
+
+            return null;
+        }
+    }
 
     public interface I_P_String : IEquatable<I_P_String>
     {
@@ -34,5 +96,9 @@ namespace NIM_Plugin.Translate
         I_LinkProvider<string, I_P_String> GetLink();
 
         string CustomAIParam { get; set; }
+
+        Task<UnitGroupProvider> TranslateSingleAsync(object parameters, CancellationToken cancellationToken);
+
+        Task<UnitGroupProvider> TranslateBatchAsync(object parameters, CancellationToken cancellationToken);
     }
 }
