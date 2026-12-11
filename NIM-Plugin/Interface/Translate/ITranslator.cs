@@ -7,7 +7,7 @@ using System.Collections.Generic;
 
 namespace NIM_Plugin.Translate
 {
-    public delegate List<string> GetLinkEvent(List<I_BaseUnit> TempUnits, object Unit);
+    public delegate List<string> GetLinkEvent(List<I_BaseUnit> TempUnits, I_BaseUnit Unit);
 
     /// <summary>
     /// Provides access to an engine request without requiring a specific request type.
