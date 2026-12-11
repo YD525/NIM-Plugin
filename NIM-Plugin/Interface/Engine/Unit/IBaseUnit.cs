@@ -3,7 +3,7 @@ using NIM_Plugin.Interface.Events;
 
 namespace NIM_Plugin.Engine.Unit
 {
-    public interface I_BaseUnitA
+    public interface I_BaseUnit
     {
         int FileUniqueKey { get; set; }
         double Score { get; set; }
@@ -22,7 +22,7 @@ namespace NIM_Plugin.Engine.Unit
 
         void ReSet();
 
-        I_BaseUnitA Clone();
-        I_UnitEvent<I_BaseUnitA> ApplyStateChange(string TranslatorID, UnitTranslationState State);
+        I_BaseUnit Clone();
+        I_UnitEvent<I_BaseUnit> ApplyStateChange(string TranslatorID, UnitTranslationState State);
     }
 }
