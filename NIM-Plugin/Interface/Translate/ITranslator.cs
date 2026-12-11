@@ -139,9 +139,7 @@ namespace NIM_Plugin.Translate
 
         string CustomAIParam { get; set; }
 
-        Task<UnitGroupProvider> TranslateSingleAsync(EngineRequestProvider parameters, CancellationToken cancellationToken);
-
-        Task<UnitGroupProvider> TranslateBatchAsync(EngineRequestProvider parameters, CancellationToken cancellationToken);
+        Task<UnitGroupProvider> TranslateAsync(EngineRequestProvider parameters, CancellationToken cancellationToken);
 
         void ClearLink();
         void UnifiedSymbols();
