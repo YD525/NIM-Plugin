@@ -129,11 +129,11 @@ namespace NIM_Plugin.Translate
         bool SetFrom(string LanguageName);
 
         string GetTo();
-        bool SetTo(string LanguageName);
+        bool SetTo(string LanguageName,int TranslatedCount);
 
         I_LinkProvider<string, I_P_String> GetLink();
 
-        void Init(string UniqueID, List<I_BaseUnit> BaseUnits, int TranslatedCount);
+        void Init(string UniqueID, List<I_BaseUnit> BaseUnits);
 
         Task PrepareAsync(ResolveModLinksEvent GetLinkCall);
 
