@@ -9,7 +9,7 @@ namespace NIM_Plugin.Translate
 {
     public delegate List<string> ResolveModLinksEvent(List<string> Keys, string CurrentKey);
 
-    public enum TranslationControlCode
+    public enum P_ControlCode
     { 
         Start = 0,
         Pause,
@@ -149,7 +149,9 @@ namespace NIM_Plugin.Translate
 
         Task<UnitGroupProvider> TranslateAsync(EngineRequestProvider parameters, CancellationToken cancellationToken);
 
-        bool ControlBatchTranslation(TranslationControlCode ControlCode);
+        bool Batch_CheckControl(P_ControlCode ControlCode);
+        bool Batch_ControlTranslation(P_ControlCode ControlCode);
+        I_BaseUnit Batch_DequeueTranslated(out bool IsEnd);
 
         void ClearLink();
         void UnifiedSymbols();
