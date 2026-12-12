@@ -214,5 +214,14 @@ namespace NIM_Plugin.Core
         {
             return (I_LinkProvider<string, I_P_String>)FindDefaultLinkHandler?.Invoke();
         }
+
+        #region Engine Call
+        public delegate object CreateStringDelegate(string String, uint Type, string RangeID);
+        public static CreateStringDelegate CreatePStringHandler;
+        #endregion
+        public static object CreatePString(string String, uint Type, string RangeID="")
+        {
+            return CreatePStringHandler?.Invoke(String, Type, RangeID) as I_P_String;
+        }
     }
 }
