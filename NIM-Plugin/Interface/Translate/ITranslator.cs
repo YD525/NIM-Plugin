@@ -123,7 +123,15 @@ namespace NIM_Plugin.Translate
         string Name { get; }
         void Set(string Name);
     }
-    
+
+    public enum TranslatorState
+    {
+        Null = 0,
+        Running = 1,
+        Paused = 2,
+        Cancelled = 3
+    }
+
     public interface I_TranslatorProvider
     {
         string ID { get; }
@@ -153,6 +161,9 @@ namespace NIM_Plugin.Translate
 
         bool Batch_CheckControl(P_ControlCode ControlCode);
         bool Batch_Control(P_ControlCode ControlCode);
+
+        TranslatorState GetTranslatorState();
+
         I_BaseUnit Batch_DequeueTranslated(out bool IsEnd);
 
         void ClearLink();
