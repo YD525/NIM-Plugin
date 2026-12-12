@@ -166,6 +166,7 @@ namespace NIM_Plugin.Translate
 
         I_BaseUnit Batch_DequeueTranslated(out bool IsEnd);
 
+        Task<bool> CancelAsync();
         void ClearLink();
         void UnifiedSymbols();
         void Close();
