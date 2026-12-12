@@ -14,7 +14,7 @@ namespace NIM_Plugin.Translate
         Start = 0,
         Pause,
         Resume,
-        Cancel,
+        Cancel
     }
 
     /// <summary>
@@ -138,6 +138,8 @@ namespace NIM_Plugin.Translate
 
         string GetTo();
         bool SetTo(string LanguageName,int TranslatedCount);
+
+        void GetCount(out int TranslatedCount, out int TotalCount);
 
         I_LinkProvider<string, I_P_String> GetLink();
 
