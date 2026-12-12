@@ -42,7 +42,8 @@ namespace NIM_Plugin.Interface.Events
 
         Action<int, object> SetDataCall { get; set; }
 
-        Func<string, I_BaseUnit, UnitTranslationState, I_UnitEvent<T>> SetBaseUnitStateChangedCallback { get; set; }
+        //strig I_BaseUnit UnitTranslationState I_UnitEvent<T>
+        Func<string,object,string,object> SetBaseUnitStateChangedCallback { get; set; }
 
         Action<string, string> SetBookTranslateCallback { get; set; }
     }
