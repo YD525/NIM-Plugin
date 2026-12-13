@@ -149,7 +149,8 @@ namespace NIM_Plugin.Translate
 
         void GetCount(out int TranslatedCount, out int TotalCount);
 
-        I_LinkProvider<string, I_P_String> GetLink();
+        //I_P_String 
+        object GetLink();
 
         void Init(string UniqueID, List<I_BaseUnit> BaseUnits);
 
